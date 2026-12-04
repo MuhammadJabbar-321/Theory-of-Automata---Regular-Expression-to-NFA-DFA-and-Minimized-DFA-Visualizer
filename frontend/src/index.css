@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { color-scheme: light; }
+  html.dark { color-scheme: dark; }
+  body { @apply bg-ink-50 text-ink-800 antialiased dark:bg-ink-950 dark:text-ink-100; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-brand-500; }
+  code, pre { @apply font-mono; }
+}
+
+@layer components {
+  .card { @apply rounded-lg border border-ink-200 bg-white dark:border-ink-700 dark:bg-ink-900; }
+  .card-pad { @apply p-5; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-3.5 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-brand-600 text-white hover:bg-brand-700; }
+  .btn-secondary { @apply btn border border-ink-300 bg-white text-ink-700 hover:bg-ink-100 dark:border-ink-600 dark:bg-ink-800 dark:text-ink-100 dark:hover:bg-ink-700; }
+  .btn-ghost { @apply btn text-ink-600 hover:bg-ink-100 dark:text-ink-300 dark:hover:bg-ink-800; }
+  .input { @apply w-full rounded-md border border-ink-300 bg-white px-3 py-2 font-mono text-sm text-ink-900 placeholder:text-ink-400 dark:border-ink-600 dark:bg-ink-950 dark:text-ink-50; }
+  .chip { @apply inline-flex items-center rounded-full border border-ink-200 bg-ink-50 px-2.5 py-1 text-xs text-ink-700 hover:border-brand-500 hover:text-brand-600 dark:border-ink-700 dark:bg-ink-800 dark:text-ink-200; }
+  .badge { @apply inline-flex items-center rounded px-1.5 py-0.5 text-[11px] font-medium; }
+  .th { @apply whitespace-nowrap border-b border-ink-200 bg-ink-50 px-3 py-2 text-left text-xs font-semibold text-ink-600 dark:border-ink-700 dark:bg-ink-800 dark:text-ink-300; }
+  .td { @apply border-b border-ink-100 px-3 py-1.5 font-mono text-[13px] dark:border-ink-800; }
+  .h1 { @apply text-2xl font-semibold tracking-tight text-ink-900 dark:text-white; }
+  .h2 { @apply text-base font-semibold text-ink-900 dark:text-white; }
+  .muted { @apply text-sm text-ink-500 dark:text-ink-400; }
+}
+
+/* Diagram canvas is always a light "paper" so exported PNG/SVG match what you see. */
+.diagram-paper { background: #ffffff; }
+.diagram-paper .react-flow__attribution { display: none; }
