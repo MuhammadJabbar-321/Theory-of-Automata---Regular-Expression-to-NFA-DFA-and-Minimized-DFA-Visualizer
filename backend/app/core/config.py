@@ -1,3 +1,4 @@
+import os
 """Application-wide settings and safety limits."""
 
 # The one regular expression this website works on.
@@ -24,3 +25,7 @@ PROJECT_INFO = {
     "course": "Theory of Automata (TOA)",
     "university": "Riphah International University",
 }
+FRONTEND_ORIGIN = os.getenv("FRONTEND_ORIGIN")
+
+if FRONTEND_ORIGIN:
+    CORS_ORIGINS.append(FRONTEND_ORIGIN.rstrip("/"))
